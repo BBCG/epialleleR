@@ -19,7 +19,7 @@ threshold."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">epialleleR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.21.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.21.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -145,7 +145,7 @@ pairs) matching both strands are separately counted and reported.</p></dd>
 
 <dt id="arg-match-tolerance">match.tolerance<a class="anchor" aria-label="anchor" href="#arg-match-tolerance"></a></dt>
 <dd><p>integer for the largest difference between read's and
-BED <code><a href="https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html" class="external-link">GRanges</a></code> start or end positions during
+BED <code><a href="https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html" class="external-link">GRanges</a></code> start AND end positions during
 matching of amplicon-based NGS reads (default: 1).</p></dd>
 
 
@@ -230,9 +230,9 @@ BED genomic regions, only the first match is taken (input
 <dt id="arg-bed-type">bed.type<a class="anchor" aria-label="anchor" href="#arg-bed-type"></a></dt>
 <dd><p>character string for the type of assay that was used to
 produce sequencing reads:</p><ul><li><p>"amplicon" (the default) – used for amplicon-based next-generation
-  sequencing when exact coordinates of sequenced fragments are known.
+  sequencing when the exact coordinates of sequenced fragments are known.
   Matching of reads to genomic ranges are then performed by the read's start
-  or end positions, either of which should be no further than
+  AND end positions, both of which should be no further than
   `match.tolerance` bases away from the start or end position of genomic
   ranges given in BED file/<code><a href="https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html" class="external-link">GRanges</a></code> object</p></li>
 <li><p>"capture" – used for capture-based next-generation sequencing when
@@ -328,24 +328,24 @@ the seqlevels style.</p></div>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> short-read, paired-end, name-sorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading paired-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.004s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.005s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering and thresholding reads </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.000s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.001s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing amplicon report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.013s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.014s]</span>
 <span class="r-in"><span>  <span class="fu"><a href="plotPatterns.html">plotPatterns</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="extractPatterns.html">extractPatterns</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>      bam<span class="op">=</span><span class="va">amplicon.bam</span>, bed<span class="op">=</span><span class="va">amplicon.bed</span>, match.min.overlap<span class="op">=</span><span class="fl">100</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span>, npatterns.per.bin<span class="op">=</span><span class="cn">Inf</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading BED file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.007s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.008s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> short-read, paired-end, name-sorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading paired-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.004s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.005s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Extracting methylation patterns </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.010s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.012s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 156 patterns supplied</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 10 unique</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 10 most frequent unique patterns were selected for plotting using 10 beta value bins:</span>
@@ -362,15 +362,15 @@ the seqlevels style.</p></div>
 <span class="r-in"><span>                                package<span class="op">=</span><span class="st">"epialleleR"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="va">capture.report</span> <span class="op">&lt;-</span> <span class="fu">generateCaptureReport</span><span class="op">(</span>bam<span class="op">=</span><span class="va">capture.bam</span>, bed<span class="op">=</span><span class="va">capture.bed</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading BED file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.008s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.009s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> short-read, paired-end, name-sorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading paired-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.013s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.011s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering and thresholding reads </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.001s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing capture report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.016s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.024s]</span>
 <span class="r-in"><span>  </span></span>
 <span class="r-in"><span>  <span class="co"># generateAmpliconReport and generateCaptureReport are just aliases</span></span></span>
 <span class="r-in"><span>  <span class="co"># of the generateBedReport</span></span></span>
@@ -381,11 +381,11 @@ the seqlevels style.</p></div>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> short-read, paired-end, name-sorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading paired-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.012s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.013s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering and thresholding reads </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.001s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing capture report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.016s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.017s]</span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">capture.report</span>, <span class="va">bed.report</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span>  </span></span>
@@ -399,20 +399,20 @@ the seqlevels style.</p></div>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> long-read, single-end, unsorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading single-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.007s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.008s]</span>
 <span class="r-in"><span>  <span class="va">long.report</span> <span class="op">&lt;-</span> <span class="fu">generateBedReport</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    bam<span class="op">=</span><span class="va">long.data</span>, bed<span class="op">=</span><span class="va">long.bed</span>, bed.type<span class="op">=</span><span class="st">"capture"</span>, filter.reads<span class="op">=</span><span class="cn">FALSE</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Thresholding reads </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.000s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing capture report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.010s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.012s]</span>
 <span class="r-in"><span>  <span class="fu"><a href="plotPatterns.html">plotPatterns</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="extractPatterns.html">extractPatterns</a></span><span class="op">(</span>bam<span class="op">=</span><span class="va">long.data</span>, bed<span class="op">=</span><span class="va">long.bed</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>    npatterns.per.bin<span class="op">=</span><span class="cn">Inf</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Extracting methylation patterns </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.015s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.018s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 20 patterns supplied</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 20 unique</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 20 most frequent unique patterns were selected for plotting using 10 beta value bins:</span>
@@ -443,23 +443,25 @@ the seqlevels style.</p></div>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering and thresholding reads </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.000s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing amplicon report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.010s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.012s]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    seqnames start   end width strand nreads+ nreads- nfiltered   VEF</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      &lt;fctr&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;fctr&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     chr1     1   100   100      *       2       0         2   0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     chr1     1   100   100      *      NA      NA        NA    NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     &lt;NA&gt;    NA    NA    NA   &lt;NA&gt;       2       0         2   0.5</span>
 <span class="r-in"><span>  <span class="co"># without read filtering</span></span></span>
 <span class="r-in"><span>  <span class="fu">generateBedReport</span><span class="op">(</span>bam<span class="op">=</span><span class="va">temp.bam</span>, bed<span class="op">=</span><span class="va">temp.bed</span>, filter.reads<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Checking BAM file: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> short-read, single-end, unsorted alignment detected</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading single-end BAM file </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.002s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.001s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Thresholding reads </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.000s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Preparing amplicon report </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.010s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.011s]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    seqnames start   end width strand nreads+ nreads- nfiltered   VEF</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      &lt;fctr&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;fctr&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     chr1     1   100   100      *       4       0        NA  0.75</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     chr1     1   100   100      *      NA      NA        NA    NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     &lt;NA&gt;    NA    NA    NA   &lt;NA&gt;       4       0        NA  0.75</span>
 <span class="r-in"><span>  <span class="co"># patterns plotted</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="plotPatterns.html">plotPatterns</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="fu"><a href="extractPatterns.html">extractPatterns</a></span><span class="op">(</span>bam<span class="op">=</span><span class="va">temp.bam</span>, bed<span class="op">=</span><span class="va">temp.bed</span>, extract.context<span class="op">=</span><span class="st">"CX"</span><span class="op">)</span>,</span></span>
@@ -470,7 +472,7 @@ the seqlevels style.</p></div>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Reading single-end BAM file </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> [0.002s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Extracting methylation patterns </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.007s]</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> [0.008s]</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 4 patterns supplied</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 4 unique</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> 4 most frequent unique patterns were selected for plotting using 10 beta value bins:</span>

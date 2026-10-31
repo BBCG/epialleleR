@@ -1,7 +1,7 @@
 # generateMhlReport
 
-This function computes *Linearised* Methylated Haplotype Load (\\lMHL\\)
-per genomic position.
+This function computes *Linearised* Methylated Haplotype Load
+(\\(lMHL\\)) per genomic position.
 
 ## Usage
 
@@ -31,7 +31,7 @@ generateMhlReport(
 
 - report.file:
 
-  file location string to write the \\lMHL\\ report. If NULL (the
+  file location string to write the \\(lMHL\\) report. If NULL (the
   default) then report is returned as a
   [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)
   object.
@@ -51,7 +51,7 @@ generateMhlReport(
   - "CX" – all cytosines; this, as well as the other non-CG contexts,
     may have little sense but still included for consistency
 
-  If \\lMHL\\ calculations are needed for all three possible cytosine
+  If \\(lMHL\\) calculations are needed for all three possible cytosine
   contexts *independently*, one has to run this function for each
   required \`cytosine.context\` separately, because
   \`cytosine.context\`=="CX" assumes that *any* cytosine context is
@@ -60,9 +60,9 @@ generateMhlReport(
 
 - max.haplotype.window:
 
-  non-negative integer for maximum value of \\L'\\ in \\lMHL\\ formula.
-  When 0 (the default), calculations are performed for the full
-  haplotype length (\\L'=L\\, although the maximum value is currently
+  non-negative integer for maximum value of \\(L'\\) in \\(lMHL\\)
+  formula. When 0 (the default), calculations are performed for the full
+  haplotype length (\\(L'=L\\), although the maximum value is currently
   limited to 65535). Having no length restrictions make sense for
   short-read sequencing when the length of the read is comparable to the
   length of a typical methylated block, the depth of coverage is high,
@@ -118,8 +118,8 @@ generateMhlReport(
 ## Value
 
 [`data.table`](https://rdrr.io/pkg/data.table/man/data.table.html)
-object containing \\lMHL\\ report or NULL if report.file was specified.
-The report columns are:
+object containing \\(lMHL\\) report or NULL if report.file was
+specified. The report columns are:
 
 - rname – reference sequence name (as in BAM)
 
@@ -135,24 +135,24 @@ The report columns are:
   cytosines within \`cytosine.context\` for reads (read pairs) that
   include this position
 
-- lmhl – \\lMHL\\ value
+- lmhl – \\(lMHL\\) value
 
 ## Details
 
-The function reports *Linearised* Methylated Haplotype Load (\\lMHL\\)
+The function reports *Linearised* Methylated Haplotype Load (\\(lMHL\\))
 at the level of individual cytosines using BAM file location or
 preprocessed data as an input. Function uses the following formula:
 
 \$\$lMHL=\frac{\sum\_{i=1}^{L'} w\_{i} \times MH\_{i}}{\sum\_{i=1}^{L'}
 w\_{i} \times H\_{i}}\$\$
 
-where \\L'\\ is the length of a calculation window (e.g., number of
-CpGs; \\L' \le L\\, where \\L\\ is the length of a haplotype covering
-current genomic position), \\MH\_{i}\\ is a number of fully successive
-methylated stretches with \\i\\ loci within a methylated stretch that
-overlaps current genomic position, \\H\_{i}\\ is a number of fully
-successive stretches with \\i\\ loci, \\w\_{i}\\ is a weight for
-\\i\\-locus haplotype (\\w\_{i}=i\\).
+where \\(L'\\) is the length of a calculation window (e.g., number of
+CpGs; \\(L' \le L\\), where \\(L\\) is the length of a haplotype
+covering current genomic position), \\(MH\_{i}\\) is a number of fully
+successive methylated stretches with \\(i\\) loci within a methylated
+stretch that overlaps current genomic position, \\(H\_{i}\\) is a number
+of fully successive stretches with \\(i\\) loci, \\(w\_{i}\\) is a
+weight for \\(i\\)-locus haplotype (\\(w\_{i}=i\\)).
 
 This formula is a modification of the original Methylated Haplotype Load
 (MHL) formula that was first described by Guo et al., 2017 (doi:
@@ -161,38 +161,38 @@ This formula is a modification of the original Methylated Haplotype Load
 \$\$MHL=\frac{\sum\_{i=1}^{L} w\_{i} \times
 \frac{MH\_{i}}{H\_{i}}}{\sum\_{i=1}^{L} w\_{i}}\$\$
 
-where \\L\\ is the length of a longest haplotype covering current
-genomic position, \\\frac{MH\_{i}}{H\_{i}}=P(MH\_{i})\\ is the fraction
-of fully successive methylated stretches with \\i\\ loci, \\w\_{i}\\ is
-a weight for \\i\\-locus haplotype (\\w\_{i}=i\\).
+where \\(L\\) is the length of a longest haplotype covering current
+genomic position, \\(\frac{MH\_{i}}{H\_{i}}=P(MH\_{i})\\) is the
+fraction of fully successive methylated stretches with \\(i\\) loci,
+\\(w\_{i}\\) is a weight for \\(i\\)-locus haplotype (\\(w\_{i}=i\\)).
 
 The modifications to original formula are made in order to:
 
 - **provide granularity of values** — the original MHL formula gives the
   same MHL value for every cytosine of a partially methylated haplotype
   (e.g., MHL=0.358 for each cytosine within a read with methylation call
-  string "zZZZ"). In contrast, \\lMHL\\==0 for the non-methylated
-  cytosines (e.g., \\lMHL\\==c(0, 0.5, 0.5, 0.5) for cytosines within a
-  read with methylation call string "zZZZ").
+  string "zZZZ"). In contrast, \\(lMHL\\)==0 for the non-methylated
+  cytosines (e.g., \\(lMHL\\)==c(0, 0.5, 0.5, 0.5) for cytosines within
+  a read with methylation call string "zZZZ").
 
-- **enable calculations for long-read sequencing alignments** — \\lMHL\\
-  calculation window can be limited to a particular number of cytosines.
-  This allows to use the formula for very long haplotypes as well as to
-  compare values for sequencing data of varying read length.
+- **enable calculations for long-read sequencing alignments** —
+  \\(lMHL\\) calculation window can be limited to a particular number of
+  cytosines. This allows to use the formula for very long haplotypes as
+  well as to compare values for sequencing data of varying read length.
 
 - **reduce the complexity of MHL calculation** for data of high breadth
-  and depth — \\lMHL\\ values for all genomic positions can be
+  and depth — \\(lMHL\\) values for all genomic positions can be
   calculated using a single pass (cycling through reads just once) as
-  the linearised calculations of numerator and denominator for \\lMHL\\
-  do not require prior knowledge on how many reads cover a particular
-  position. This is achieved by moving \\H\_{i}\\ multiplier to the
-  denominator of the \\lMHL\\ formula.
+  the linearised calculations of numerator and denominator for
+  \\(lMHL\\) do not require prior knowledge on how many reads cover a
+  particular position. This is achieved by moving \\(H\_{i}\\)
+  multiplier to the denominator of the \\(lMHL\\) formula.
 
-These modifications make \\lMHL\\ calculation similar though
+These modifications make \\(lMHL\\) calculation similar though
 *non-equivalent* to the original MHL. However, the most important
 property of MHL — emphasis on hypermethylated blocks — is retained. And
-in return, \\lMHL\\ gets better applicability for analysis of sequencing
-data of varying depth and read length.
+in return, \\(lMHL\\) gets better applicability for analysis of
+sequencing data of varying depth and read length.
 
 Other notes on function's behaviour:
 
@@ -231,9 +231,9 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.013s]
+#> [0.011s]
 #> Preparing lMHL report 
-#> [0.018s]
+#> [0.019s]
   
   # lMHL report with a `max.haplotype.window` of 1 is identical to a
   # conventional cytosine report (or nearly identical when sequencing errors
@@ -244,16 +244,16 @@ for analysing the distribution of per-read beta values.
 #> Reading paired-end BAM file 
 #> [0.013s]
 #> Preparing lMHL report 
-#> [0.017s]
+#> [0.019s]
   cg.report  <- generateCytosineReport(capture.bam, threshold.reads=FALSE)
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.013s]
+#> [0.011s]
 #> Filtering reads 
 #> [0.001s]
 #> Preparing cytosine report 
-#> [0.011s]
+#> [0.010s]
   identical(
     mhl.report[, .(rname, strand, pos, context, value=lmhl)],
     cg.report[ , .(rname, strand, pos, context, value=meth/(meth+unmeth))]
@@ -267,11 +267,11 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.006s]
+#> [0.005s]
   mhl.report <- generateMhlReport(bam=long.data, max.haplotype.window=10,
                                   filter.reads=FALSE)
 #> Preparing lMHL report 
-#> [0.078s]
+#> [0.054s]
   plot(mhl.report[, .(pos, lmhl=data.table::frollmean(lmhl, 100))], type="l")
 
   
@@ -288,7 +288,7 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Preparing lMHL report 
 #> [0.001s]
 #>     rname strand   pos context coverage length  lmhl
@@ -303,15 +303,15 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM="h..Z..Z.z..Z...Z.h.")
 #> Writing sample BAM 
-#> [0.002s]
+#> [0.003s]
 #> [1] 1
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Preparing lMHL report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context coverage length      lmhl
 #>    <fctr> <fctr> <int>  <fctr>    <int>  <num>     <num>
 #> 1:   chr1      +     4      CG        1      5 0.1142857
@@ -324,7 +324,7 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM=c("h..Z..Z.Z..Z...Z.h.", "h..z..Z.z..Z...z.h."))
 #> Writing sample BAM 
-#> [0.003s]
+#> [0.002s]
 #> [1] 2
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
@@ -332,7 +332,7 @@ for analysing the distribution of per-read beta values.
 #> Reading single-end BAM file 
 #> [0.001s]
 #> Preparing lMHL report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context coverage length      lmhl
 #>    <fctr> <fctr> <int>  <fctr>    <int>  <num>     <num>
 #> 1:   chr1      +     4      CG        2      5 0.5000000
@@ -345,7 +345,7 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM=c("H..Z..Z.Z..Z...Z.h.", "h..z..Z.z..Z...z.h."))
 #> Writing sample BAM 
-#> [0.003s]
+#> [0.002s]
 #> [1] 2
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
@@ -353,7 +353,7 @@ for analysing the distribution of per-read beta values.
 #> Reading single-end BAM file 
 #> [0.002s]
 #> Preparing lMHL report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context coverage length       lmhl
 #>    <fctr> <fctr> <int>  <fctr>    <int>  <num>      <num>
 #> 1:   chr1      +     4      CG        1      5 0.00000000

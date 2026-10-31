@@ -98,7 +98,7 @@ generateBedReport(
 
   integer for the largest difference between read's and BED
   [`GRanges`](https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html)
-  start or end positions during matching of amplicon-based NGS reads
+  start AND end positions during matching of amplicon-based NGS reads
   (default: 1).
 
 - cytosine.context:
@@ -191,11 +191,11 @@ generateBedReport(
   sequencing reads:
 
   - "amplicon" (the default) – used for amplicon-based next-generation
-    sequencing when exact coordinates of sequenced fragments are known.
-    Matching of reads to genomic ranges are then performed by the read's
-    start or end positions, either of which should be no further than
-    \`match.tolerance\` bases away from the start or end position of
-    genomic ranges given in BED
+    sequencing when the exact coordinates of sequenced fragments are
+    known. Matching of reads to genomic ranges are then performed by the
+    read's start AND end positions, both of which should be no further
+    than \`match.tolerance\` bases away from the start or end position
+    of genomic ranges given in BED
     file/[`GRanges`](https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html)
     object
 
@@ -327,24 +327,24 @@ function for getting or setting the seqlevels style.
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.004s]
+#> [0.005s]
 #> Filtering and thresholding reads 
-#> [0.000s]
+#> [0.001s]
 #> Preparing amplicon report 
-#> [0.013s]
+#> [0.014s]
   plotPatterns(
     extractPatterns(
       bam=amplicon.bam, bed=amplicon.bed, match.min.overlap=100
     ), npatterns.per.bin=Inf
   )
 #> Reading BED file 
-#> [0.007s]
+#> [0.008s]
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.004s]
+#> [0.005s]
 #> Extracting methylation patterns 
-#> [0.010s]
+#> [0.012s]
 #> 156 patterns supplied
 #> 10 unique
 #> 10 most frequent unique patterns were selected for plotting using 10 beta value bins:
@@ -361,15 +361,15 @@ function for getting or setting the seqlevels style.
                                 package="epialleleR")
   capture.report <- generateCaptureReport(bam=capture.bam, bed=capture.bed)
 #> Reading BED file 
-#> [0.008s]
+#> [0.009s]
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.013s]
+#> [0.011s]
 #> Filtering and thresholding reads 
 #> [0.001s]
 #> Preparing capture report 
-#> [0.016s]
+#> [0.024s]
   
   # generateAmpliconReport and generateCaptureReport are just aliases
   # of the generateBedReport
@@ -380,11 +380,11 @@ function for getting or setting the seqlevels style.
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.012s]
+#> [0.013s]
 #> Filtering and thresholding reads 
 #> [0.001s]
 #> Preparing capture report 
-#> [0.016s]
+#> [0.017s]
   identical(capture.report, bed.report)
 #> [1] TRUE
   
@@ -398,20 +398,20 @@ function for getting or setting the seqlevels style.
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.007s]
+#> [0.008s]
   long.report <- generateBedReport(
     bam=long.data, bed=long.bed, bed.type="capture", filter.reads=FALSE
   )
 #> Thresholding reads 
 #> [0.000s]
 #> Preparing capture report 
-#> [0.010s]
+#> [0.012s]
   plotPatterns(
     extractPatterns(bam=long.data, bed=long.bed),
     npatterns.per.bin=Inf
   )
 #> Extracting methylation patterns 
-#> [0.015s]
+#> [0.018s]
 #> 20 patterns supplied
 #> 20 unique
 #> 20 most frequent unique patterns were selected for plotting using 10 beta value bins:
@@ -442,23 +442,25 @@ function for getting or setting the seqlevels style.
 #> Filtering and thresholding reads 
 #> [0.000s]
 #> Preparing amplicon report 
-#> [0.010s]
+#> [0.012s]
 #>    seqnames start   end width strand nreads+ nreads- nfiltered   VEF
 #>      <fctr> <int> <int> <int> <fctr>   <int>   <int>     <int> <num>
-#> 1:     chr1     1   100   100      *       2       0         2   0.5
+#> 1:     chr1     1   100   100      *      NA      NA        NA    NA
+#> 2:     <NA>    NA    NA    NA   <NA>       2       0         2   0.5
   # without read filtering
   generateBedReport(bam=temp.bam, bed=temp.bed, filter.reads=FALSE)
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Thresholding reads 
 #> [0.000s]
 #> Preparing amplicon report 
-#> [0.010s]
+#> [0.011s]
 #>    seqnames start   end width strand nreads+ nreads- nfiltered   VEF
 #>      <fctr> <int> <int> <int> <fctr>   <int>   <int>     <int> <num>
-#> 1:     chr1     1   100   100      *       4       0        NA  0.75
+#> 1:     chr1     1   100   100      *      NA      NA        NA    NA
+#> 2:     <NA>    NA    NA    NA   <NA>       4       0        NA  0.75
   # patterns plotted
   plotPatterns(
     extractPatterns(bam=temp.bam, bed=temp.bed, extract.context="CX"),
@@ -469,7 +471,7 @@ function for getting or setting the seqlevels style.
 #> Reading single-end BAM file 
 #> [0.002s]
 #> Extracting methylation patterns 
-#> [0.007s]
+#> [0.008s]
 #> 4 patterns supplied
 #> 4 unique
 #> 4 most frequent unique patterns were selected for plotting using 10 beta value bins:

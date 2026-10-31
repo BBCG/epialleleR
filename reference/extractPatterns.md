@@ -177,13 +177,13 @@ vignettes for the description of usage and sample data.
   # extract patterns
   patterns <- extractPatterns(bam=amplicon.bam, bed=amplicon.bed, bed.row=3)
 #> Reading BED file 
-#> [0.031s]
+#> [0.033s]
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
 #> [0.009s]
 #> Extracting methylation patterns 
-#> [0.025s]
+#> [0.027s]
   
   # and then plot them
   plotPatterns(patterns)
@@ -214,7 +214,7 @@ vignettes for the description of usage and sample data.
     npatterns.per.bin=Inf
   )
 #> Extracting methylation patterns 
-#> [0.048s]
+#> [0.050s]
 #> 37 patterns supplied
 #> 37 unique
 #> 37 most frequent unique patterns were selected for plotting using 10 beta value bins:

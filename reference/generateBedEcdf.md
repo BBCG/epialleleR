@@ -46,8 +46,8 @@ generateBedEcdf(
   - "amplicon" (the default) – used for amplicon-based next-generation
     sequencing when exact coordinates of sequenced fragments are known.
     Matching of reads to genomic ranges are then performed by the read's
-    start or end positions, either of which should be no further than
-    \`match.tolerance\` bases away from the start or end position of
+    start AND end positions, both of which should be no further than
+    \`match.tolerance\` bases away from the start and end position of
     genomic ranges given in BED
     file/[`GRanges`](https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html)
     object
@@ -77,7 +77,7 @@ generateBedEcdf(
 
   integer for the largest difference between read's and BED
   [`GRanges`](https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html)
-  start or end positions during matching of amplicon-based NGS reads
+  start and end positions during matching of amplicon-based NGS reads
   (default: 1).
 
 - match.min.overlap:
@@ -166,13 +166,13 @@ description of usage and sample data.
   amplicon.ecdfs <- generateBedEcdf(bam=amplicon.bam, bed=amplicon.bed,
                                     bed.rows=NULL)
 #> Reading BED file 
-#> [0.007s]
+#> [0.008s]
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.004s]
+#> [0.005s]
 #> Computing ECDFs for within- and out-of-context per-read beta values 
-#> [0.021s]
+#> [0.023s]
   
   # there are 5 items in amplicon.ecdfs, let's plot them all
   par(mfrow=c(1,length(amplicon.ecdfs)))
