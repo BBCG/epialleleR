@@ -14,7 +14,7 @@ extractPatterns(
   min.context.freq = 0.01,
   clip.patterns = FALSE,
   strand.offset = c(CG = 1, CHG = 2, CHH = 0, CxG = 0, CX = 0)[extract.context],
-  highlight.positions = c(),
+  highlight.positions = integer(0),
   ...,
   verbose = TRUE
 )
