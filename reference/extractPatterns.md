@@ -16,7 +16,7 @@ extractPatterns(
   min.context.freq = 0.01,
   clip.patterns = FALSE,
   strand.offset = c(CG = 1, CHG = 2, CHH = 0, CxG = 0, CX = 0)[extract.context],
-  highlight.positions = c(),
+  highlight.positions = integer(0),
   ...,
   verbose = TRUE
 )
@@ -177,13 +177,13 @@ vignettes for the description of usage and sample data.
   # extract patterns
   patterns <- extractPatterns(bam=amplicon.bam, bed=amplicon.bed, bed.row=3)
 #> Reading BED file 
-#> [0.033s]
+#> [0.032s]
 #> Checking BAM file: 
 #> short-read, paired-end, name-sorted alignment detected
 #> Reading paired-end BAM file 
-#> [0.009s]
+#> [0.010s]
 #> Extracting methylation patterns 
-#> [0.027s]
+#> [0.030s]
   
   # and then plot them
   plotPatterns(patterns)
@@ -207,14 +207,14 @@ vignettes for the description of usage and sample data.
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.007s]
+#> [0.010s]
   plotPatterns(
     extractPatterns(bam=long.data,
                     bed=as("chr17:43125000-43127000", "GRanges")),
     npatterns.per.bin=Inf
   )
 #> Extracting methylation patterns 
-#> [0.050s]
+#> [0.064s]
 #> 37 patterns supplied
 #> 37 unique
 #> 37 most frequent unique patterns were selected for plotting using 10 beta value bins:

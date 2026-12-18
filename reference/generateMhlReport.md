@@ -233,7 +233,7 @@ for analysing the distribution of per-read beta values.
 #> Reading paired-end BAM file 
 #> [0.011s]
 #> Preparing lMHL report 
-#> [0.019s]
+#> [0.026s]
   
   # lMHL report with a `max.haplotype.window` of 1 is identical to a
   # conventional cytosine report (or nearly identical when sequencing errors
@@ -253,7 +253,7 @@ for analysing the distribution of per-read beta values.
 #> Filtering reads 
 #> [0.001s]
 #> Preparing cytosine report 
-#> [0.010s]
+#> [0.011s]
   identical(
     mhl.report[, .(rname, strand, pos, context, value=lmhl)],
     cg.report[ , .(rname, strand, pos, context, value=meth/(meth+unmeth))]
@@ -271,7 +271,7 @@ for analysing the distribution of per-read beta values.
   mhl.report <- generateMhlReport(bam=long.data, max.haplotype.window=10,
                                   filter.reads=FALSE)
 #> Preparing lMHL report 
-#> [0.054s]
+#> [0.052s]
   plot(mhl.report[, .(pos, lmhl=data.table::frollmean(lmhl, 100))], type="l")
 
   
@@ -282,7 +282,7 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM="h..Z..Z.Z..Z...Z.h.")
 #> Writing sample BAM 
-#> [0.002s]
+#> [0.003s]
 #> [1] 1
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
@@ -303,7 +303,7 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM="h..Z..Z.z..Z...Z.h.")
 #> Writing sample BAM 
-#> [0.003s]
+#> [0.002s]
 #> [1] 1
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
@@ -324,7 +324,7 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM=c("h..Z..Z.Z..Z...Z.h.", "h..z..Z.z..Z...z.h."))
 #> Writing sample BAM 
-#> [0.002s]
+#> [0.003s]
 #> [1] 2
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
@@ -332,7 +332,7 @@ for analysing the distribution of per-read beta values.
 #> Reading single-end BAM file 
 #> [0.001s]
 #> Preparing lMHL report 
-#> [0.001s]
+#> [0.000s]
 #>     rname strand   pos context coverage length      lmhl
 #>    <fctr> <fctr> <int>  <fctr>    <int>  <num>     <num>
 #> 1:   chr1      +     4      CG        2      5 0.5000000
@@ -345,15 +345,15 @@ for analysing the distribution of per-read beta values.
   simulateBam(output.bam.file=temp.bam, rname="chr1", XG="CT",
               XM=c("H..Z..Z.Z..Z...Z.h.", "h..z..Z.z..Z...z.h."))
 #> Writing sample BAM 
-#> [0.002s]
+#> [0.003s]
 #> [1] 2
   generateMhlReport(temp.bam)
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
-#> Preparing lMHL report 
 #> [0.001s]
+#> Preparing lMHL report 
+#> [0.000s]
 #>     rname strand   pos context coverage length       lmhl
 #>    <fctr> <fctr> <int>  <fctr>    <int>  <num>      <num>
 #> 1:   chr1      +     4      CG        1      5 0.00000000

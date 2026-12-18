@@ -61,7 +61,7 @@ preprocessBam(
   base modification probability range 0.0 to 1.0 is remapped in equal
   sized portions to the discrete integers 0 to 255 inclusively. Default
   is -1, however a higher value (e.g., 178 which corresponds to a
-  continuous base modification probability of ~0.7) is strongly
+  continuous base modification probability of \~0.7) is strongly
   recommended. When default (-1), all C+m and G-m cytosine methylation
   modifications recorded in MM/Mm tag will be included, even if ML/Ml
   tag with probabilities is absent (in such case, probability of
@@ -305,7 +305,7 @@ Platform](https://support.illumina.com/content/dam/illumina-support/help/Illumin
 #> Filtering and thresholding reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.001s]
+#> [0.000s]
 #>      rname strand      pos context  meth unmeth
 #>     <fctr> <fctr>    <int>  <fctr> <int>  <int>
 #>  1:  chr17      - 43123785      CG     1      0
@@ -368,7 +368,7 @@ Platform](https://support.illumina.com/content/dam/illumina-support/help/Illumin
 #> [0.005s]
   generateCytosineReport(longread.data, threshold.reads=FALSE)
 #> Filtering reads 
-#> [0.001s]
+#> [0.000s]
 #> Preparing cytosine report 
 #> [0.029s]
 #>       rname strand      pos context  meth unmeth
@@ -401,11 +401,11 @@ Platform](https://support.illumina.com/content/dam/illumina-support/help/Illumin
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Filtering reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context  meth unmeth
 #>    <fctr> <fctr> <int>  <fctr> <int>  <int>
 #> 1:   chrS      +     2      CG     1      0
@@ -429,11 +429,11 @@ Platform](https://support.illumina.com/content/dam/illumina-support/help/Illumin
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.001s]
+#> [0.002s]
 #> Filtering reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.001s]
+#> [0.000s]
 #>      rname strand   pos context  meth unmeth
 #>     <fctr> <fctr> <int>  <fctr> <int>  <int>
 #>  1:   chrS      +     2      CG     0      1
@@ -454,17 +454,17 @@ Platform](https://support.illumina.com/content/dam/illumina-support/help/Illumin
     output.bam.file=out.bam
   )
 #> Writing sample BAM 
-#> [0.003s]
+#> [0.002s]
 #> [1] 1
   generateCytosineReport(out.bam, threshold.reads=FALSE, report.context="CX")
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Filtering reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.000s]
+#> [0.001s]
 #>      rname strand   pos context  meth unmeth
 #>     <fctr> <fctr> <int>  <fctr> <int>  <int>
 #>  1:   chrS      +     2      CG     1      0

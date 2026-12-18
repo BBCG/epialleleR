@@ -245,9 +245,9 @@ for analysing the distribution of per-read beta values.
 #> Reading paired-end BAM file 
 #> [0.011s]
 #> Filtering and thresholding reads 
-#> [0.002s]
+#> [0.001s]
 #> Preparing cytosine report 
-#> [0.013s]
+#> [0.011s]
   
   # CX report with filtering but without thresholding
   cx.report <- generateCytosineReport(capture.bam, threshold.reads=FALSE,
@@ -257,9 +257,9 @@ for analysing the distribution of per-read beta values.
 #> Reading paired-end BAM file 
 #> [0.011s]
 #> Filtering reads 
-#> [0.001s]
+#> [0.002s]
 #> Preparing cytosine report 
-#> [0.012s]
+#> [0.013s]
   
   # Long-read sequencing with both filtering and thresholding disabled
   long.bam <- system.file("extdata", "longread.bam", package="epialleleR")
@@ -268,7 +268,7 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> long-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.005s]
+#> [0.004s]
   cg.report <- generateCytosineReport(bam=long.data, filter.reads=FALSE,
                                       threshold.reads=FALSE)
 #> Skipping filtering/thresholding 
@@ -299,7 +299,7 @@ for analysing the distribution of per-read beta values.
 #> Filtering and thresholding reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context  meth unmeth
 #>    <fctr> <fctr> <int>  <fctr> <int>  <int>
 #> 1:   chr1      +     4      CG     2      1
@@ -317,7 +317,7 @@ for analysing the distribution of per-read beta values.
 #> Filtering and thresholding reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.000s]
+#> [0.001s]
 #>     rname strand   pos context  meth unmeth
 #>    <fctr> <fctr> <int>  <fctr> <int>  <int>
 #> 1:   chr1      +     4      CG     1      1
@@ -330,7 +330,7 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.001s]
+#> [0.002s]
 #> Thresholding reads 
 #> [0.000s]
 #> Preparing cytosine report 
@@ -348,7 +348,7 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Filtering reads 
 #> [0.000s]
 #> Preparing cytosine report 
@@ -366,11 +366,11 @@ for analysing the distribution of per-read beta values.
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.002s]
+#> [0.001s]
 #> Skipping filtering/thresholding 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.001s]
+#> [0.000s]
 #>     rname strand   pos context  meth unmeth
 #>    <fctr> <fctr> <int>  <fctr> <int>  <int>
 #> 1:   chr1      +     4      CG     4      0
@@ -388,7 +388,7 @@ for analysing the distribution of per-read beta values.
 #> Reading single-end BAM file 
 #> [0.001s]
 #> Extracting methylation patterns 
-#> [0.007s]
+#> [0.008s]
 #> 4 patterns supplied
 #> 4 unique
 #> 4 most frequent unique patterns were selected for plotting using 10 beta value bins:
