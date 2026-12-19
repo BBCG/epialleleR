@@ -48,14 +48,13 @@ Rcpp::DataFrame rcpp_extract_patterns(Rcpp::DataFrame &df,                      
   typedef int T_key;                                                            // map key
   typedef std::vector<int> T_val;                                               // map value
   boost::container::flat_map<T_key, T_key> pos_map;                             // all positions to figure out valid ones
+  pos_map.reserve(std::max((int)(target_end-target_start), 0xFFFF));            // need to allocate here otherwise pos_hint is NULL
   boost::container::flat_map<T_key, T_key>::iterator pos_hint = pos_map.begin();// position map iterator
   std::map<T_key, T_val> pat_map;                                               // per-pattern methylation counts
   std::map<T_key, T_val> hlght_map;                                             // per-pattern sequence bases
   std::vector<int> pat_strand, pat_start, pat_end, pat_nbase;                   // pattern strands, starts, ends, number of bases within context
   std::vector<double> pat_beta;                                                 // pattern betas
   std::vector<std::string> pat_fnv;                                             // FNV-1a hashes of patterns
-  
-  pos_map.reserve(std::max((int)(target_end-target_start), 0xFFFF));
   
   // filling the context map
   unsigned int ctx_map [16] = {0};
