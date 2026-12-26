@@ -38,7 +38,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.109s]`\
+`#> Writing sample BAM [0.073s]`\
 `#> [1] 1000`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, ``0``, title``=``"no epimutations"``)`
 
@@ -58,7 +58,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.102s]`\
+`#> Writing sample BAM [0.061s]`\
 `#> [1] 1000`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, title``=``"one complete epimutation"``)`
 
@@ -78,7 +78,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.103s]`\
+`#> Writing sample BAM [0.050s]`\
 `#> [1] 1000`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, title``=``"one partial epimutation"``)`
 
@@ -98,7 +98,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.103s]`\
+`#> Writing sample BAM [0.051s]`\
 `#> [1] 1000`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, title``=``"another partial epimutation"``)`
 
@@ -121,7 +121,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.110s]`\
+`#> Writing sample BAM [0.061s]`\
 `#> [1] 1009`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, title``=``"several partial epimutations"``)`
 
@@ -144,7 +144,7 @@ of this vignette online.
 `  ``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.110s]`\
+`#> Writing sample BAM [0.052s]`\
 `#> [1] 1009`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-10"``, ``"GRanges"``)``, title``=``"several short partial epimutations"``)`
 
@@ -183,7 +183,7 @@ of this vignette online.
 `  XM``=`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``1``:``10``, ``function`` ``(``i``)`` ``{`[`paste`](https://rdrr.io/r/base/paste.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``probs``, ``getXM``)``, collapse``=``""``)``}``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.022s]`\
+`#> Writing sample BAM [0.008s]`\
 `#> [1] 10`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-1000"``, ``"GRanges"``)``, title``=``"simulated long-read sequencing, low methylation"``)`
 
@@ -198,7 +198,7 @@ of this vignette online.
 `  XM``=`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``1``:``10``, ``function`` ``(``i``)`` ``{`[`paste`](https://rdrr.io/r/base/paste.html)`(`[`sapply`](https://rdrr.io/r/base/lapply.html)`(``1``-``probs``, ``getXM``)``, collapse``=``""``)``}``)``,`\
 `  XG``=``"CT"`\
 `)`\
-`#> Writing sample BAM [0.020s]`\
+`#> Writing sample BAM [0.006s]`\
 `#> [1] 10`\
 `plotMetrics``(``out.bam``, ``as``(``"chrS:1-1000"``, ``"GRanges"``)``, title``=``"simulated long-read sequencing, high methylation"``)`
 
@@ -288,7 +288,7 @@ of this vignette online.
 
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`\
-`#> R Under development (unstable) (2026-12-17 r91109)`\
+`#> R Under development (unstable) (2026-12-23 r91149)`\
 `#> Platform: x86_64-pc-linux-gnu`\
 `#> Running under: Ubuntu 26.04.1 LTS`\
 `#> `\
@@ -309,17 +309,17 @@ of this vignette online.
 `#> [1] stats4    stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] epialleleR_1.23.1    ggplot2_4.0.5        GenomicRanges_1.67.0 Seqinfo_1.5.0       `\
-`#> [5] IRanges_2.49.0       S4Vectors_0.53.1     BiocGenerics_0.61.1  generics_0.1.4      `\
+`#> [1] epialleleR_1.23.2    ggplot2_4.0.5        GenomicRanges_1.67.0 Seqinfo_1.5.0       `\
+`#> [5] IRanges_2.49.0       S4Vectors_0.53.2     BiocGenerics_0.61.1  generics_0.1.4      `\
 `#> [9] data.table_1.18.6.1 `\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
-`#>  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.7.0     Rcpp_1.1.2        `\
+`#>  [1] gtable_0.3.6       jsonlite_2.1.0     dplyr_1.2.1        compiler_4.7.0     Rcpp_1.1.2        `\
 `#>  [6] tidyselect_1.2.1   jquerylib_0.1.4    systemfonts_1.3.6  scales_1.4.0       textshaping_1.1.0 `\
-`#> [11] yaml_2.3.12        fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     knitr_1.52        `\
+`#> [11] yaml_2.3.12        fastmap_1.2.0      R6_2.6.1           labeling_0.4.3     knitr_1.53        `\
 `#> [16] htmlwidgets_1.6.4  tibble_3.3.1       desc_1.4.3         pillar_1.11.1      bslib_0.12.0      `\
 `#> [21] RColorBrewer_1.1-3 rlang_1.3.0        cachem_1.1.0       xfun_0.64          fs_2.1.0          `\
 `#> [26] sass_0.5.0         S7_1.0.1           otel_0.3.0         cli_3.6.6          withr_3.0.3       `\
 `#> [31] pkgdown_2.2.1.9000 magrittr_2.0.5     digest_0.6.39      grid_4.7.0         lifecycle_1.0.5   `\
 `#> [36] vctrs_0.7.4        evaluate_1.0.5     glue_1.8.1         farver_2.1.2       ragg_1.6.0        `\
-`#> [41] rmarkdown_2.32     pkgconfig_2.0.3    tools_4.7.0        htmltools_0.5.9`
+`#> [41] rmarkdown_2.33     pkgconfig_2.0.3    tools_4.7.0        htmltools_0.5.9`

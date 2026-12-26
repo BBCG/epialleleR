@@ -304,7 +304,7 @@ methylation reporting as described later:
 \
 `bam.file`` ``<-`` `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``pattern``=``"simulated"``, fileext``=``".bam"``)`\
 [`simulateBam`](../reference/simulateBam.md)`(``output.bam.file``=``bam.file``, XM``=`[`c`](https://rdrr.io/r/base/c.html)`(``"ZZzZZ"``, ``"zzZzz"``)``, XG``=``"CT"``)`\
-`#> Writing sample BAM [0.007s]`\
+`#> Writing sample BAM [0.005s]`\
 `#> [1] 2`\
 `` # one can view the resulting file using `samtools view -h <bam.file>` ``\
 `` # or, if desired, file can be converted to SAM using `samtools view`, ``\
@@ -436,11 +436,11 @@ strands having cytosine modifications
 `capture.bed`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"capture.bed"``, package``=``"epialleleR"``)`\
 `bam.data``    ``<-`` `[`preprocessBam`](../reference/preprocessBam.md)`(``capture.bam``, targets``=``capture.bed``)`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading BED file [0.032s]`\
-`#> Reading paired-end BAM file [0.018s]`\
+`#> Reading BED file [0.018s]`\
+`#> Reading paired-end BAM file [0.015s]`\
 [`generateCytosineReport`](../reference/generateCytosineReport.md)`(``bam.data``)`\
 `#> Filtering and thresholding reads [0.001s]`\
-`#> Preparing cytosine report [0.011s]`\
+`#> Preparing cytosine report [0.007s]`\
 `#>         rname strand       pos context  meth unmeth`\
 `#>        <fctr> <fctr>     <int>  <fctr> <int>  <int>`\
 `#>     1:   chr1      -   3067907      CG     1      0`\
@@ -461,10 +461,10 @@ strands having cytosine modifications
 `  min.mapq``=``30``, min.baseq``=``20``, min.prob``=``178`\
 `)`\
 `#> Checking BAM file: long-read, single-end, unsorted alignment detected`\
-`#> Reading single-end BAM file [0.004s]`\
+`#> Reading single-end BAM file [0.003s]`\
 [`generateCytosineReport`](../reference/generateCytosineReport.md)`(``longread.data``, threshold.reads``=``FALSE``)`\
 `#> Filtering reads [0.000s]`\
-`#> Preparing cytosine report [0.028s]`\
+`#> Preparing cytosine report [0.013s]`\
 `#>       rname strand      pos context  meth unmeth`\
 `#>      <fctr> <fctr>    <int>  <fctr> <int>  <int>`\
 `#>   1:  chr17      - 43115270      CG     1      0`\
@@ -487,13 +487,13 @@ strands having cytosine modifications
 `  Ml``=`[`list`](https://rdrr.io/r/base/list.html)`(`[`as.integer`](https://rdrr.io/r/base/integer.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``102``,``128``,``153``,``138``,``101``,``96``)``)``)``,`\
 `  output.bam.file``=``out.bam`\
 `  ``)`\
-`#> Writing sample BAM [0.003s]`\
+`#> Writing sample BAM [0.001s]`\
 `#> [1] 1`\
 [`generateCytosineReport`](../reference/generateCytosineReport.md)`(``out.bam``, threshold.reads``=``FALSE``, report.context``=``"CX"``)`\
 `#> Checking BAM file: long-read, single-end, unsorted alignment detected`\
 `#> Reading single-end BAM file [0.001s]`\
-`#> Filtering reads [0.000s]`\
-`#> Preparing cytosine report [0.001s]`\
+`#> Filtering reads [0.001s]`\
+`#> Preparing cytosine report [0.000s]`\
 `#>      rname strand   pos context  meth unmeth`\
 `#>     <fctr> <fctr> <int>  <fctr> <int>  <int>`\
 `#>  1:   chrS      +     2      CG     1      0`\
@@ -522,7 +522,7 @@ methylation calling must be performed. This can be done as follows:
 \
 `# sample reference genome`\
 `genome`` ``<-`` `[`preprocessGenome`](../reference/preprocessGenome.md)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"test"``, ``"reference.fasta.gz"``, package``=``"epialleleR"``)``)`\
-`#> Reading reference genome file [0.000s]`\
+`#> Reading reference genome file [0.001s]`\
 \
 `# calls cytosine methylation and stores it in the output BAM`\
 `# Input BAM has 100 records of which 73 are mapped to the genome`\
@@ -565,7 +565,7 @@ incompletely converted DNA molecules.
 `# CpG VEF report`\
 `cg.vef.report`` ``<-`` `[`generateCytosineReport`](../reference/generateCytosineReport.md)`(``bam.data``)`\
 `#> Filtering and thresholding reads [0.001s]`\
-`#> Preparing cytosine report [0.010s]`\
+`#> Preparing cytosine report [0.006s]`\
 [`head`](https://rdrr.io/r/utils/head.html)`(``cg.vef.report``[`[`order`](https://rdrr.io/r/base/order.html)`(``meth``+``unmeth``, decreasing``=``TRUE``)``]``)`\
 `#>     rname strand      pos context  meth unmeth`\
 `#>    <fctr> <fctr>    <int>  <fctr> <int>  <int>`\
@@ -578,8 +578,8 @@ incompletely converted DNA molecules.
 \
 `# CpG cytosine report`\
 `cg.report`` ``<-`` `[`generateCytosineReport`](../reference/generateCytosineReport.md)`(``bam.data``, threshold.reads``=``FALSE``)`\
-`#> Filtering reads [0.001s]`\
-`#> Preparing cytosine report [0.011s]`\
+`#> Filtering reads [0.000s]`\
+`#> Preparing cytosine report [0.006s]`\
 [`head`](https://rdrr.io/r/utils/head.html)`(``cg.report``[`[`order`](https://rdrr.io/r/base/order.html)`(``meth``+``unmeth``, decreasing``=``TRUE``)``]``)`\
 `#>     rname strand      pos context  meth unmeth`\
 `#>    <fctr> <fctr>    <int>  <fctr> <int>  <int>`\
@@ -594,7 +594,7 @@ incompletely converted DNA molecules.
 `cx.report`` ``<-`` `[`generateCytosineReport`](../reference/generateCytosineReport.md)`(``bam.data``, threshold.reads``=``FALSE``,`\
 `                                    report.context``=``"CX"``)`\
 `#> Filtering reads [0.001s]`\
-`#> Preparing cytosine report [0.013s]`\
+`#> Preparing cytosine report [0.008s]`\
 [`head`](https://rdrr.io/r/utils/head.html)`(``cx.report``[`[`order`](https://rdrr.io/r/base/order.html)`(``meth``+``unmeth``, decreasing``=``TRUE``)``]``)`\
 `#>     rname strand      pos context  meth unmeth`\
 `#>    <fctr> <fctr>    <int>  <fctr> <int>  <int>`\
@@ -628,11 +628,11 @@ targets — by the overlap. For this, *`epialleleR`* provides generic
 `  bam``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"amplicon010meth.bam"``, package``=``"epialleleR"``)``,`\
 `  bed``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"amplicon.bed"``, package``=``"epialleleR"``)`\
 `)`\
-`#> Reading BED file [0.007s]`\
+`#> Reading BED file [0.005s]`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.005s]`\
-`#> Filtering and thresholding reads [0.000s]`\
-`#> Preparing amplicon report [0.015s]`\
+`#> Reading paired-end BAM file [0.003s]`\
+`#> Filtering and thresholding reads [0.001s]`\
+`#> Preparing amplicon report [0.011s]`\
 `amplicon.report`\
 `#>    seqnames    start      end width strand amplicon nreads+ nreads- nfiltered        VEF`\
 `#>      <fctr>    <int>    <int> <int> <fctr>   <char>   <int>   <int>     <int>      <num>`\
@@ -648,11 +648,11 @@ targets — by the overlap. For this, *`epialleleR`* provides generic
 `  bam``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"capture.bam"``, package``=``"epialleleR"``)``,`\
 `  bed``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"capture.bed"``, package``=``"epialleleR"``)`\
 `)`\
-`#> Reading BED file [0.008s]`\
+`#> Reading BED file [0.005s]`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.011s]`\
+`#> Reading paired-end BAM file [0.009s]`\
 `#> Filtering and thresholding reads [0.001s]`\
-`#> Preparing capture report [0.016s]`\
+`#> Preparing capture report [0.010s]`\
 [`head`](https://rdrr.io/r/utils/head.html)`(``capture.report``)`\
 `#>    seqnames    start      end width strand     V4 nreads+ nreads- nfiltered       VEF`\
 `#>      <fctr>    <int>    <int> <int> <fctr> <char>   <int>   <int>     <int>     <num>`\
@@ -669,11 +669,11 @@ targets — by the overlap. For this, *`epialleleR`* provides generic
 `  bed``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"capture.bed"``, package``=``"epialleleR"``)``,`\
 `  bed.type``=``"capture"`\
 `)`\
-`#> Reading BED file [0.008s]`\
+`#> Reading BED file [0.005s]`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.010s]`\
+`#> Reading paired-end BAM file [0.009s]`\
 `#> Filtering and thresholding reads [0.001s]`\
-`#> Preparing capture report [0.022s]`\
+`#> Preparing capture report [0.010s]`\
 [`identical`](https://rdrr.io/r/base/identical.html)`(``capture.report``, ``bed.report``)`\
 `#> [1] TRUE`
 
@@ -699,8 +699,8 @@ the *`generateMhlReport`* as well as in the `values` vignette.
 `  bam``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"capture.bam"``, package``=``"epialleleR"``)`\
 `)`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.011s]`\
-`#> Preparing lMHL report [0.018s]`
+`#> Reading paired-end BAM file [0.010s]`\
+`#> Preparing lMHL report [0.011s]`
 
 ### Exploring DNA methylation patterns
 
@@ -717,8 +717,8 @@ which can be used as follows:
 `  bed``=``as``(``"chr17:43125200-43125600"``,``"GRanges"``)`\
 `)`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.004s]`\
-`#> Extracting methylation patterns [0.021s]`\
+`#> Reading paired-end BAM file [0.003s]`\
+`#> Extracting methylation patterns [0.012s]`\
 \
 `# that many read pairs overlap genomic region of interest`\
 [`nrow`](https://rdrr.io/r/base/nrow.html)`(``patterns``)`\
@@ -730,9 +730,7 @@ which can be used as follows:
 `#> 45 unique`\
 `#> 9 most frequent unique patterns were selected for plotting using 10 beta value bins:`\
 `#> [0,0.1) [0.1,0.2) [0.2,0.3) [0.3,0.4) [0.4,0.5) [0.5,0.6) [0.6,0.7) [0.7,0.8) [0.8,0.9) [0.9,1]`\
-`#>       2         1         1         0         0         0         0         1         2       2`\
-`` #> Warning: No shared levels found between `names(values)` of the manual scale and the data's ``\
-`#> ``colour`` values.`
+`#>       2         1         1         0         0         0         0         1         2       2`
 
 ![](epialleleR_files/figure-html/unnamed-chunk-9-1.png)
 
@@ -753,9 +751,7 @@ which can be used as follows:
 `#> 56 unique`\
 `#> 56 most frequent unique patterns were selected for plotting using 10 beta value bins:`\
 `#> [0,0.1) [0.1,0.2) [0.2,0.3) [0.3,0.4) [0.4,0.5) [0.5,0.6) [0.6,0.7) [0.7,0.8) [0.8,0.9) [0.9,1]`\
-`#>      22         3         1         2         3         1         2         0        11      11`\
-`` #> Warning: No shared levels found between `names(values)` of the manual scale and the data's ``\
-`#> ``colour`` values.`
+`#>      22         3         1         2         3         1         2         0        11      11`
 
 ![](epialleleR_files/figure-html/unnamed-chunk-9-2.png)
 
@@ -769,19 +765,17 @@ which can be used as follows:
 `  min.mapq``=``30``, min.baseq``=``20``, min.prob``=``178`\
 `)`\
 `#> Checking BAM file: long-read, single-end, unsorted alignment detected`\
-`#> Reading single-end BAM file [0.008s]`\
+`#> Reading single-end BAM file [0.005s]`\
 [`plotPatterns`](../reference/plotPatterns.md)`(`\
 `  `[`extractPatterns`](../reference/extractPatterns.md)`(``bam``=``long.data``, bed``=``long.bed``)``,`\
 `  npatterns.per.bin``=``Inf`\
 `)`\
-`#> Extracting methylation patterns [0.018s]`\
+`#> Extracting methylation patterns [0.010s]`\
 `#> 20 patterns supplied`\
 `#> 20 unique`\
 `#> 20 most frequent unique patterns were selected for plotting using 10 beta value bins:`\
 `#> [0,0.1) [0.1,0.2) [0.2,0.3) [0.3,0.4) [0.4,0.5) [0.5,0.6) [0.6,0.7) [0.7,0.8) [0.8,0.9) [0.9,1]`\
-`#>      16         1         0         0         0         0         0         0         1       2`\
-`` #> Warning: No shared levels found between `names(values)` of the manual scale and the data's ``\
-`#> ``colour`` values.`
+`#>      16         1         0         0         0         0         0         0         1       2`
 
 ![](epialleleR_files/figure-html/unnamed-chunk-9-3.png)
 
@@ -823,12 +817,12 @@ results of a higher quality.
 `)`\
 `#> Loading required namespace: VariantAnnotation`\
 `#> Loading required namespace: GenomeInfoDb`\
-`#> Reading BED file [0.024s]`\
-`#> Reading VCF file [1.083s]`\
+`#> Reading BED file [0.017s]`\
+`#> Reading VCF file [0.577s]`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.004s]`\
-`#> Filtering and thresholding reads [0.000s]`\
-`#> Extracting base frequences [0.043s]`\
+`#> Reading paired-end BAM file [0.003s]`\
+`#> Filtering and thresholding reads [0.001s]`\
+`#> Extracting base frequences [0.027s]`\
 \
 `# NA values are shown for the C->T variants on the "+" and G->A on the "-"`\
 `# strands, because bisulfite conversion makes their counting impossible`\
@@ -935,10 +929,10 @@ the expected 1-VEF values for the corresponding control DNA samples:
 `  bed``=`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"amplicon.bed"``, package``=``"epialleleR"``)``,`\
 `  bed.rows``=``NULL`\
 `)`\
-`#> Reading BED file [0.008s]`\
+`#> Reading BED file [0.005s]`\
 `#> Checking BAM file: short-read, paired-end, name-sorted alignment detected`\
-`#> Reading paired-end BAM file [0.004s]`\
-`#> Computing ECDFs for within- and out-of-context per-read beta values [0.007s]`\
+`#> Reading paired-end BAM file [0.003s]`\
+`#> Computing ECDFs for within- and out-of-context per-read beta values [0.004s]`\
 \
 `# there are 5 items in amplicon.ecdfs, let's plot all of them`\
 [`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow``=`[`c`](https://rdrr.io/r/base/c.html)`(``1``,`[`length`](https://rdrr.io/r/base/length.html)`(``amplicon.ecdfs``)``)``)`\
@@ -1047,7 +1041,7 @@ diffuse large B-cell lymphomas. *Clinical Epigenetics* 2025.
 
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`\
-`#> R Under development (unstable) (2026-12-17 r91109)`\
+`#> R Under development (unstable) (2026-12-23 r91149)`\
 `#> Platform: x86_64-pc-linux-gnu`\
 `#> Running under: Ubuntu 26.04.1 LTS`\
 `#> `\
@@ -1068,7 +1062,7 @@ diffuse large B-cell lymphomas. *Clinical Epigenetics* 2025.
 `#> [1] stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] ggplot2_4.0.5     epialleleR_1.23.1`\
+`#> [1] ggplot2_4.0.5     epialleleR_1.23.2`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
 `#>  [1] tidyselect_1.2.1            dplyr_1.2.1                 farver_2.1.2               `\
@@ -1079,19 +1073,19 @@ diffuse large B-cell lymphomas. *Clinical Epigenetics* 2025.
 `#> [16] RSQLite_3.54.1              magrittr_2.0.5              compiler_4.7.0             `\
 `#> [19] rlang_1.3.0                 sass_0.5.0                  tools_4.7.0                `\
 `#> [22] yaml_2.3.12                 data.table_1.18.6.1         rtracklayer_1.75.1         `\
-`#> [25] knitr_1.52                  S4Arrays_1.15.5             labeling_0.4.3             `\
+`#> [25] knitr_1.53                  S4Arrays_1.15.5             labeling_0.4.3             `\
 `#> [28] htmlwidgets_1.6.4           bit_4.6.0                   curl_8.3.0                 `\
 `#> [31] DelayedArray_0.41.0         RColorBrewer_1.1-3          abind_1.4-8                `\
 `#> [34] BiocParallel_1.49.2         withr_3.0.3                 BiocGenerics_0.61.1        `\
 `#> [37] desc_1.4.3                  grid_4.7.0                  stats4_4.7.0               `\
-`#> [40] scales_1.4.0                SummarizedExperiment_1.45.0 cli_3.6.6                  `\
-`#> [43] rmarkdown_2.32              crayon_1.5.3                ragg_1.6.0                 `\
+`#> [40] scales_1.4.0                SummarizedExperiment_1.45.1 cli_3.6.6                  `\
+`#> [43] rmarkdown_2.33              crayon_1.5.3                ragg_1.6.0                 `\
 `#> [46] generics_0.1.4              otel_0.3.0                  httr_1.4.9                 `\
 `#> [49] rjson_0.2.23                BiocBaseUtils_1.17.0        DBI_1.4.0                  `\
 `#> [52] cachem_1.1.0                parallel_4.7.0              AnnotationDbi_1.77.1       `\
 `#> [55] XVector_0.55.0              restfulr_0.0.17             matrixStats_1.6.0          `\
-`#> [58] vctrs_0.7.4                 Matrix_1.7-8                jsonlite_2.0.0             `\
-`#> [61] IRanges_2.49.0              S4Vectors_0.53.1            bit64_4.8.6                `\
+`#> [58] vctrs_0.7.4                 Matrix_1.7-8                jsonlite_2.1.0             `\
+`#> [61] IRanges_2.49.0              S4Vectors_0.53.2            bit64_4.8.6                `\
 `#> [64] systemfonts_1.3.6           GenomicFeatures_1.67.0      jquerylib_0.1.4            `\
 `#> [67] glue_1.8.1                  pkgdown_2.2.1.9000          codetools_0.2-20           `\
 `#> [70] gtable_0.3.6                GenomeInfoDb_1.51.0         UCSC.utils_1.11.1          `\

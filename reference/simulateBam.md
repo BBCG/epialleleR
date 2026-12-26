@@ -172,17 +172,17 @@ DNA methylation heterogeneity calculation from bisulfite alignments.
     af=list(seq(-1, 1, 0.5))
   )
 #> Writing sample BAM 
-#> [0.003s]
+#> [0.007s]
 #> [1] 2
   generateCytosineReport(out.bam, threshold.reads=FALSE)
 #> Checking BAM file: 
 #> short-read, single-end, unsorted alignment detected
 #> Reading single-end BAM file 
-#> [0.001s]
+#> [0.002s]
 #> Filtering reads 
 #> [0.000s]
 #> Preparing cytosine report 
-#> [0.001s]
+#> [0.000s]
 #>      rname strand   pos context  meth unmeth
 #>     <fctr> <fctr> <int>  <fctr> <int>  <int>
 #>  1:   chrS      +     1      CG     1      0
